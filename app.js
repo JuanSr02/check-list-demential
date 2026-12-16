@@ -411,6 +411,7 @@ function render() {
   const ae = document.activeElement;
   const fid = ae && ae.id && root.contains(ae) ? ae.id : null;
   const pos = fid && ae.selectionStart != null ? ae.selectionStart : null;
+  const y = window.scrollY;
   root.innerHTML = S.auth !== 'in' ? signinHTML() : (S.view === 'edit' ? editHTML() : S.view === 'settings' ? settingsHTML() : dayHTML());
   root.classList.toggle('motion', motionOK());
   applyAnim();
@@ -420,10 +421,11 @@ function render() {
   if (target) {
     const el = document.getElementById(target);
     if (el && el !== document.activeElement) {
-      el.focus();
+      el.focus({ preventScroll: true });   // no saltar hasta donde quedó el ítem
       if (pos != null && el.tagName === 'INPUT' && target === fid) { try { el.setSelectionRange(pos, pos); } catch (e) {} }
     }
   }
+  if (window.scrollY !== y) window.scrollTo(0, y);
 }
 
 function applyAnim() {
